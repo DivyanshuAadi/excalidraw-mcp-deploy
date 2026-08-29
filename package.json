@@ -1,0 +1,13 @@
+{
+  "name": "mcp-excalidraw-sse",
+  "version": "1.0.0",
+  "description": "Excalidraw MCP Server over SSE",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mcp-excalidraw-server": "latest"
+  }
+}
