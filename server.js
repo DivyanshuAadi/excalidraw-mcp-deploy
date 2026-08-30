@@ -11,6 +11,10 @@ app.get('/', (req, res) => {
   res.send('Excalidraw MCP SSE Server is running! Connect on /sse');
 });
 
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: "healthy" });
+});
+
 app.get('/sse', (req, res) => {
   const sessionId = crypto.randomUUID();
   
