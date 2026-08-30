@@ -26,7 +26,10 @@ app.get('/sse', (req, res) => {
   });
 
   console.log(`New session: ${sessionId}`);
-  res.write(`event: endpoint\ndata: /message?sessionId=${sessionId}\n\n`);
+  const protocol = req.headers['x-forwarded-proto'] || req.protocol;
+  const host = req.headers['host'] || req.get('host');
+  const endpointUrl = `${protocol}://${host}/message?sessionId=${sessionId}`;
+  res.write(`event: endpoint\ndata: ${endpointUrl}\n\n`);
 
   const heartbeatInterval = setInterval(() => {
     res.write(': heartbeat\n\n');
